@@ -1,0 +1,53 @@
+userName: shreyasdhoke_Uhv0oZ
+accessKey: r9RqKkeiRxKpJi3aVW8p
+# ======================
+# BrowserStack Reporting
+# ======================
+# The following capabilities are used to set up reporting on BrowserStack:
+# Set 'projectName' to the name of your project. Example, Marketing Website
+projectName: MCP-TS Server Tests 
+buildName: MCP-TS Server Tests
+# `buildIdentifier` is a unique id to differentiate every execution that gets appended to
+# buildName. Choose your buildIdentifier format from the available expressions:
+#  (Default): Generates an incremental counter with every execution
+# ${DATE_TIME}: Generates a Timestamp with every execution. Eg. 05-Nov-19:30
+# Read more about buildIdentifiers here -> https://www.browserstack.com/docs/automate/selenium/organize-tests
+buildIdentifier: '${BUILD_NUMBER}'
+
+framework: pytest
+useW3C: true
+
+platforms:
+  - os: Windows
+    osVersion: 11
+    browserName: playwright-firefox
+    browserVersion: latest
+
+parallelsPerPlatform: 20
+browserstackLocal: true # <boolean> (Default false)
+source: pytest-playwright-browserstack:sample-sdk:v1.0
+debug: false # <boolean> # Set to true if you need screenshots for every selenium command ran
+networkLogs: false # <boolean> Set to true to enable HAR logs capturing
+consoleLogs: errors # <string> Remote browser's console debug levels to be printed (Default: errors)
+# Available options are `disable`, `errors`, `warnings`, `info`, `verbose` (Default: errors)
+testObservability: true
+testOrchestrationOptions:
+  rerunPreviouslyFailed: false
+  runPreviouslyFailedFirst: false
+  skipFlakyandFailed: false
+  retryTestsOnFailure:
+    enabled: false
+    maxRetries: 1
+  abortBuildOnFailure:
+    enabled: false
+    maxFailures: 2
+  runSmartSelection:
+    enabled: true
+    # source: './config.json'
+    # mode: 'relevantOnly'
+    source: 'test.json'
+    #   - '/Users/jaydeep/IdeaProjects/Sdk/testorchestration'
+    #   - '/Users/jaydeep/IdeaProjects/Sdk/browserstack-python-sdk'
+    #   - '/Users/jaydeep/IdeaProjects/Automate/SeleniumHub'
+      # - "/Users/jaydeep/IdeaProjects/CIA/browserstack-binary"
+      # - '/Users/jaydeep/IdeaProjects/Turboscale/testing/cucumber-java-browserstack'

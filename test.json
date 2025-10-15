@@ -1,0 +1,12 @@
+{
+  "UTILS_SERVICE": {
+    "url": "https://github.com/org/utils-service",
+    "baseBranch": "main",
+    "featureBranch": "feature-A"
+  },
+  "API": {
+    "url": "https://github.com/org/api",
+    "baseBranch": "main",
+    "featureBranch": "hotfix-B"
+  }
+}
