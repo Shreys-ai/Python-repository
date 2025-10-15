@@ -9,4 +9,4 @@ pytest-variables
 pytest-xdist
 pytest-base-url
 python-dotenv
-browserstack-sdk
+browserstack-sdk==1.31.7
